@@ -1,0 +1,7 @@
+set terminal pdfcairo size 20,100 enhanced font 'Verdana,12'
+set output 'datasets.pdf'
+
+set xlabel 'position [MB]'
+set ylabel 'values'
+
+set multiplot layout 26,5 rowsfirst

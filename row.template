@@ -1,0 +1,25 @@
+set title 'fuzz=FUZZ / iomethod=sync'
+
+plot "data/MACHINE/master/EIC-sync-3-FILLFACTOR-ROWS-FUZZ.data"      using 1:2 with points pt 7 ps 0.75 lc rgb "#0000CC" title "master", \
+     "data/MACHINE/simple/EIC-sync-3-FILLFACTOR-ROWS-FUZZ.data"      using 1:2 with points pt 7 ps 0.75 lc rgb "#00AA00" title "simple", \
+     "data/MACHINE/complex/EIC-sync-3-FILLFACTOR-ROWS-FUZZ.data"     using 1:2 with points pt 7 ps 0.75 lc rgb "#CC0000" title "complex"
+
+unset ylabel
+
+set title 'fuzz=FUZZ / iomethod=worker (3)'
+
+plot "data/MACHINE/master/EIC-worker-3-FILLFACTOR-ROWS-FUZZ.data"      using 1:2 with points pt 7 ps 0.75 lc rgb "#0000CC" title "master", \
+     "data/MACHINE/simple/EIC-worker-3-FILLFACTOR-ROWS-FUZZ.data"      using 1:2 with points pt 7 ps 0.75 lc rgb "#00AA00" title "simple", \
+     "data/MACHINE/complex/EIC-worker-3-FILLFACTOR-ROWS-FUZZ.data"     using 1:2 with points pt 7 ps 0.75 lc rgb "#CC0000" title "complex"
+
+set title 'fuzz=FUZZ / iomethod=worker (12)'
+
+plot "data/MACHINE/master/EIC-worker-12-FILLFACTOR-ROWS-FUZZ.data"      using 1:2 with points pt 7 ps 0.75 lc rgb "#0000CC" title "master", \
+     "data/MACHINE/simple/EIC-worker-12-FILLFACTOR-ROWS-FUZZ.data"      using 1:2 with points pt 7 ps 0.75 lc rgb "#00AA00" title "simple", \
+     "data/MACHINE/complex/EIC-worker-12-FILLFACTOR-ROWS-FUZZ.data"     using 1:2 with points pt 7 ps 0.75 lc rgb "#CC0000" title "complex"
+
+set title 'fuzz=FUZZ / iomethod=io\_uring'
+
+plot "data/MACHINE/master/EIC-io_uring-3-FILLFACTOR-ROWS-FUZZ.data"      using 1:2 with points pt 7 ps 0.75 lc rgb "#0000CC" title "master", \
+     "data/MACHINE/simple/EIC-io_uring-3-FILLFACTOR-ROWS-FUZZ.data"      using 1:2 with points pt 7 ps 0.75 lc rgb "#00AA00" title "simple", \
+     "data/MACHINE/complex/EIC-io_uring-3-FILLFACTOR-ROWS-FUZZ.data"     using 1:2 with points pt 7 ps 0.75 lc rgb "#CC0000" title "complex"

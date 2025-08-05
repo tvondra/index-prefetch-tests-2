@@ -1,0 +1,13 @@
+set terminal pdfcairo size 16,HEIGHT enhanced font 'Verdana,12'
+set output 'MACHINE-CACHE-ROWS-FILLFACTOR-EIC-SCALE-relative.pdf'
+
+set log x
+set yrange [0:]
+set key top left
+
+set xlabel 'selectivity'
+set ylabel 'timing [ms]'
+
+set multiplot layout LINES,4 rowsfirst title 'TITLE' font 'Verdana,15'
+
+set arrow 1 from 1,1 to ROWS,1 nohead dt "-"

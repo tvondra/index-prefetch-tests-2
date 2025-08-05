@@ -1,0 +1,13 @@
+set title 'ROWS fillfactor=FILL fuzz=FUZZ'
+
+plot "DIR/ROWS-FILL-FUZZ.data"      using 1:2 with lines title "min", \
+     "DIR/ROWS-FILL-FUZZ.data"      using 1:5 with lines title "10%", \
+     "DIR/ROWS-FILL-FUZZ.data"      using 1:6 with lines title "20%", \
+     "DIR/ROWS-FILL-FUZZ.data"      using 1:7 with lines title "30%", \
+     "DIR/ROWS-FILL-FUZZ.data"      using 1:8 with lines title "40%", \
+     "DIR/ROWS-FILL-FUZZ.data"      using 1:9 with lines title "50%", \
+     "DIR/ROWS-FILL-FUZZ.data"      using 1:10 with lines title "60%", \
+     "DIR/ROWS-FILL-FUZZ.data"      using 1:11 with lines title "70%", \
+     "DIR/ROWS-FILL-FUZZ.data"      using 1:12 with lines title "80%", \
+     "DIR/ROWS-FILL-FUZZ.data"      using 1:13 with lines title "90%", \
+     "DIR/ROWS-FILL-FUZZ.data"      using 1:3 with lines title "max"

@@ -1,0 +1,585 @@
+set terminal pdfcairo size 16,66 enhanced font 'Verdana,12'
+set output 'xeon-nvme-cold-1000000-20-16-scaled-relative.pdf'
+
+set log x
+set yrange [0:]
+set key top left
+
+set xlabel 'selectivity'
+set ylabel 'timing [ms]'
+
+set multiplot layout 22,4 rowsfirst title 'xeon-nvme timing_cold rows: timing (cold) fillfactor: 20 eic: 16' font 'Verdana,15'
+
+set arrow 1 from 1,1 to 1000000,1 nohead dt "-"
+set title 'xeon-nvme / eic=16 / fuzz=0' font 'Verdana Bold,12'
+set xrange[1:931072]
+set yrange[0:3.45831582912025]
+set title 'fuzz=0 / iomethod=sync'
+
+plot "data/xeon-nvme/simple/16-sync-3-20-1000000-0.data"      using 1:4 with points pt 7 ps 0.75 lc rgb "#00AA00" title "simple", \
+     "data/xeon-nvme/complex/16-sync-3-20-1000000-0.data"     using 1:4 with points pt 7 ps 0.75 lc rgb "#CC0000" title "complex"
+
+unset ylabel
+
+set title 'fuzz=0 / iomethod=worker (3)'
+
+plot "data/xeon-nvme/simple/16-worker-3-20-1000000-0.data"      using 1:4 with points pt 7 ps 0.75 lc rgb "#00AA00" title "simple", \
+     "data/xeon-nvme/complex/16-worker-3-20-1000000-0.data"     using 1:4 with points pt 7 ps 0.75 lc rgb "#CC0000" title "complex"
+
+set title 'fuzz=0 / iomethod=worker (12)'
+
+plot "data/xeon-nvme/simple/16-worker-12-20-1000000-0.data"      using 1:4 with points pt 7 ps 0.75 lc rgb "#00AA00" title "simple", \
+     "data/xeon-nvme/complex/16-worker-12-20-1000000-0.data"     using 1:4 with points pt 7 ps 0.75 lc rgb "#CC0000" title "complex"
+
+set title 'fuzz=0 / iomethod=io\_uring'
+
+plot "data/xeon-nvme/simple/16-io_uring-3-20-1000000-0.data"      using 1:4 with points pt 7 ps 0.75 lc rgb "#00AA00" title "simple", \
+     "data/xeon-nvme/complex/16-io_uring-3-20-1000000-0.data"     using 1:4 with points pt 7 ps 0.75 lc rgb "#CC0000" title "complex"
+ 
+ 
+set title 'xeon-nvme / eic=16 / fuzz=1' font 'Verdana Bold,12'
+set xrange[1:931072]
+set yrange[0:3.08589571395646]
+set title 'fuzz=1 / iomethod=sync'
+
+plot "data/xeon-nvme/simple/16-sync-3-20-1000000-1.data"      using 1:4 with points pt 7 ps 0.75 lc rgb "#00AA00" title "simple", \
+     "data/xeon-nvme/complex/16-sync-3-20-1000000-1.data"     using 1:4 with points pt 7 ps 0.75 lc rgb "#CC0000" title "complex"
+
+unset ylabel
+
+set title 'fuzz=1 / iomethod=worker (3)'
+
+plot "data/xeon-nvme/simple/16-worker-3-20-1000000-1.data"      using 1:4 with points pt 7 ps 0.75 lc rgb "#00AA00" title "simple", \
+     "data/xeon-nvme/complex/16-worker-3-20-1000000-1.data"     using 1:4 with points pt 7 ps 0.75 lc rgb "#CC0000" title "complex"
+
+set title 'fuzz=1 / iomethod=worker (12)'
+
+plot "data/xeon-nvme/simple/16-worker-12-20-1000000-1.data"      using 1:4 with points pt 7 ps 0.75 lc rgb "#00AA00" title "simple", \
+     "data/xeon-nvme/complex/16-worker-12-20-1000000-1.data"     using 1:4 with points pt 7 ps 0.75 lc rgb "#CC0000" title "complex"
+
+set title 'fuzz=1 / iomethod=io\_uring'
+
+plot "data/xeon-nvme/simple/16-io_uring-3-20-1000000-1.data"      using 1:4 with points pt 7 ps 0.75 lc rgb "#00AA00" title "simple", \
+     "data/xeon-nvme/complex/16-io_uring-3-20-1000000-1.data"     using 1:4 with points pt 7 ps 0.75 lc rgb "#CC0000" title "complex"
+ 
+ 
+set title 'xeon-nvme / eic=16 / fuzz=2' font 'Verdana Bold,12'
+set xrange[1:931072]
+set yrange[0:2.72388831437435]
+set title 'fuzz=2 / iomethod=sync'
+
+plot "data/xeon-nvme/simple/16-sync-3-20-1000000-2.data"      using 1:4 with points pt 7 ps 0.75 lc rgb "#00AA00" title "simple", \
+     "data/xeon-nvme/complex/16-sync-3-20-1000000-2.data"     using 1:4 with points pt 7 ps 0.75 lc rgb "#CC0000" title "complex"
+
+unset ylabel
+
+set title 'fuzz=2 / iomethod=worker (3)'
+
+plot "data/xeon-nvme/simple/16-worker-3-20-1000000-2.data"      using 1:4 with points pt 7 ps 0.75 lc rgb "#00AA00" title "simple", \
+     "data/xeon-nvme/complex/16-worker-3-20-1000000-2.data"     using 1:4 with points pt 7 ps 0.75 lc rgb "#CC0000" title "complex"
+
+set title 'fuzz=2 / iomethod=worker (12)'
+
+plot "data/xeon-nvme/simple/16-worker-12-20-1000000-2.data"      using 1:4 with points pt 7 ps 0.75 lc rgb "#00AA00" title "simple", \
+     "data/xeon-nvme/complex/16-worker-12-20-1000000-2.data"     using 1:4 with points pt 7 ps 0.75 lc rgb "#CC0000" title "complex"
+
+set title 'fuzz=2 / iomethod=io\_uring'
+
+plot "data/xeon-nvme/simple/16-io_uring-3-20-1000000-2.data"      using 1:4 with points pt 7 ps 0.75 lc rgb "#00AA00" title "simple", \
+     "data/xeon-nvme/complex/16-io_uring-3-20-1000000-2.data"     using 1:4 with points pt 7 ps 0.75 lc rgb "#CC0000" title "complex"
+ 
+ 
+set title 'xeon-nvme / eic=16 / fuzz=4' font 'Verdana Bold,12'
+set xrange[1:931072]
+set yrange[0:1.90479378682378]
+set title 'fuzz=4 / iomethod=sync'
+
+plot "data/xeon-nvme/simple/16-sync-3-20-1000000-4.data"      using 1:4 with points pt 7 ps 0.75 lc rgb "#00AA00" title "simple", \
+     "data/xeon-nvme/complex/16-sync-3-20-1000000-4.data"     using 1:4 with points pt 7 ps 0.75 lc rgb "#CC0000" title "complex"
+
+unset ylabel
+
+set title 'fuzz=4 / iomethod=worker (3)'
+
+plot "data/xeon-nvme/simple/16-worker-3-20-1000000-4.data"      using 1:4 with points pt 7 ps 0.75 lc rgb "#00AA00" title "simple", \
+     "data/xeon-nvme/complex/16-worker-3-20-1000000-4.data"     using 1:4 with points pt 7 ps 0.75 lc rgb "#CC0000" title "complex"
+
+set title 'fuzz=4 / iomethod=worker (12)'
+
+plot "data/xeon-nvme/simple/16-worker-12-20-1000000-4.data"      using 1:4 with points pt 7 ps 0.75 lc rgb "#00AA00" title "simple", \
+     "data/xeon-nvme/complex/16-worker-12-20-1000000-4.data"     using 1:4 with points pt 7 ps 0.75 lc rgb "#CC0000" title "complex"
+
+set title 'fuzz=4 / iomethod=io\_uring'
+
+plot "data/xeon-nvme/simple/16-io_uring-3-20-1000000-4.data"      using 1:4 with points pt 7 ps 0.75 lc rgb "#00AA00" title "simple", \
+     "data/xeon-nvme/complex/16-io_uring-3-20-1000000-4.data"     using 1:4 with points pt 7 ps 0.75 lc rgb "#CC0000" title "complex"
+ 
+ 
+set title 'xeon-nvme / eic=16 / fuzz=8' font 'Verdana Bold,12'
+set xrange[1:931072]
+set yrange[0:1.95326442934815]
+set title 'fuzz=8 / iomethod=sync'
+
+plot "data/xeon-nvme/simple/16-sync-3-20-1000000-8.data"      using 1:4 with points pt 7 ps 0.75 lc rgb "#00AA00" title "simple", \
+     "data/xeon-nvme/complex/16-sync-3-20-1000000-8.data"     using 1:4 with points pt 7 ps 0.75 lc rgb "#CC0000" title "complex"
+
+unset ylabel
+
+set title 'fuzz=8 / iomethod=worker (3)'
+
+plot "data/xeon-nvme/simple/16-worker-3-20-1000000-8.data"      using 1:4 with points pt 7 ps 0.75 lc rgb "#00AA00" title "simple", \
+     "data/xeon-nvme/complex/16-worker-3-20-1000000-8.data"     using 1:4 with points pt 7 ps 0.75 lc rgb "#CC0000" title "complex"
+
+set title 'fuzz=8 / iomethod=worker (12)'
+
+plot "data/xeon-nvme/simple/16-worker-12-20-1000000-8.data"      using 1:4 with points pt 7 ps 0.75 lc rgb "#00AA00" title "simple", \
+     "data/xeon-nvme/complex/16-worker-12-20-1000000-8.data"     using 1:4 with points pt 7 ps 0.75 lc rgb "#CC0000" title "complex"
+
+set title 'fuzz=8 / iomethod=io\_uring'
+
+plot "data/xeon-nvme/simple/16-io_uring-3-20-1000000-8.data"      using 1:4 with points pt 7 ps 0.75 lc rgb "#00AA00" title "simple", \
+     "data/xeon-nvme/complex/16-io_uring-3-20-1000000-8.data"     using 1:4 with points pt 7 ps 0.75 lc rgb "#CC0000" title "complex"
+ 
+ 
+set title 'xeon-nvme / eic=16 / fuzz=16' font 'Verdana Bold,12'
+set xrange[1:931072]
+set yrange[0:2.53122087604846]
+set title 'fuzz=16 / iomethod=sync'
+
+plot "data/xeon-nvme/simple/16-sync-3-20-1000000-16.data"      using 1:4 with points pt 7 ps 0.75 lc rgb "#00AA00" title "simple", \
+     "data/xeon-nvme/complex/16-sync-3-20-1000000-16.data"     using 1:4 with points pt 7 ps 0.75 lc rgb "#CC0000" title "complex"
+
+unset ylabel
+
+set title 'fuzz=16 / iomethod=worker (3)'
+
+plot "data/xeon-nvme/simple/16-worker-3-20-1000000-16.data"      using 1:4 with points pt 7 ps 0.75 lc rgb "#00AA00" title "simple", \
+     "data/xeon-nvme/complex/16-worker-3-20-1000000-16.data"     using 1:4 with points pt 7 ps 0.75 lc rgb "#CC0000" title "complex"
+
+set title 'fuzz=16 / iomethod=worker (12)'
+
+plot "data/xeon-nvme/simple/16-worker-12-20-1000000-16.data"      using 1:4 with points pt 7 ps 0.75 lc rgb "#00AA00" title "simple", \
+     "data/xeon-nvme/complex/16-worker-12-20-1000000-16.data"     using 1:4 with points pt 7 ps 0.75 lc rgb "#CC0000" title "complex"
+
+set title 'fuzz=16 / iomethod=io\_uring'
+
+plot "data/xeon-nvme/simple/16-io_uring-3-20-1000000-16.data"      using 1:4 with points pt 7 ps 0.75 lc rgb "#00AA00" title "simple", \
+     "data/xeon-nvme/complex/16-io_uring-3-20-1000000-16.data"     using 1:4 with points pt 7 ps 0.75 lc rgb "#CC0000" title "complex"
+ 
+ 
+set title 'xeon-nvme / eic=16 / fuzz=32' font 'Verdana Bold,12'
+set xrange[1:931072]
+set yrange[0:3.88388595019997]
+set title 'fuzz=32 / iomethod=sync'
+
+plot "data/xeon-nvme/simple/16-sync-3-20-1000000-32.data"      using 1:4 with points pt 7 ps 0.75 lc rgb "#00AA00" title "simple", \
+     "data/xeon-nvme/complex/16-sync-3-20-1000000-32.data"     using 1:4 with points pt 7 ps 0.75 lc rgb "#CC0000" title "complex"
+
+unset ylabel
+
+set title 'fuzz=32 / iomethod=worker (3)'
+
+plot "data/xeon-nvme/simple/16-worker-3-20-1000000-32.data"      using 1:4 with points pt 7 ps 0.75 lc rgb "#00AA00" title "simple", \
+     "data/xeon-nvme/complex/16-worker-3-20-1000000-32.data"     using 1:4 with points pt 7 ps 0.75 lc rgb "#CC0000" title "complex"
+
+set title 'fuzz=32 / iomethod=worker (12)'
+
+plot "data/xeon-nvme/simple/16-worker-12-20-1000000-32.data"      using 1:4 with points pt 7 ps 0.75 lc rgb "#00AA00" title "simple", \
+     "data/xeon-nvme/complex/16-worker-12-20-1000000-32.data"     using 1:4 with points pt 7 ps 0.75 lc rgb "#CC0000" title "complex"
+
+set title 'fuzz=32 / iomethod=io\_uring'
+
+plot "data/xeon-nvme/simple/16-io_uring-3-20-1000000-32.data"      using 1:4 with points pt 7 ps 0.75 lc rgb "#00AA00" title "simple", \
+     "data/xeon-nvme/complex/16-io_uring-3-20-1000000-32.data"     using 1:4 with points pt 7 ps 0.75 lc rgb "#CC0000" title "complex"
+ 
+ 
+set title 'xeon-nvme / eic=16 / fuzz=64' font 'Verdana Bold,12'
+set xrange[1:931072]
+set yrange[0:4.01171708564124]
+set title 'fuzz=64 / iomethod=sync'
+
+plot "data/xeon-nvme/simple/16-sync-3-20-1000000-64.data"      using 1:4 with points pt 7 ps 0.75 lc rgb "#00AA00" title "simple", \
+     "data/xeon-nvme/complex/16-sync-3-20-1000000-64.data"     using 1:4 with points pt 7 ps 0.75 lc rgb "#CC0000" title "complex"
+
+unset ylabel
+
+set title 'fuzz=64 / iomethod=worker (3)'
+
+plot "data/xeon-nvme/simple/16-worker-3-20-1000000-64.data"      using 1:4 with points pt 7 ps 0.75 lc rgb "#00AA00" title "simple", \
+     "data/xeon-nvme/complex/16-worker-3-20-1000000-64.data"     using 1:4 with points pt 7 ps 0.75 lc rgb "#CC0000" title "complex"
+
+set title 'fuzz=64 / iomethod=worker (12)'
+
+plot "data/xeon-nvme/simple/16-worker-12-20-1000000-64.data"      using 1:4 with points pt 7 ps 0.75 lc rgb "#00AA00" title "simple", \
+     "data/xeon-nvme/complex/16-worker-12-20-1000000-64.data"     using 1:4 with points pt 7 ps 0.75 lc rgb "#CC0000" title "complex"
+
+set title 'fuzz=64 / iomethod=io\_uring'
+
+plot "data/xeon-nvme/simple/16-io_uring-3-20-1000000-64.data"      using 1:4 with points pt 7 ps 0.75 lc rgb "#00AA00" title "simple", \
+     "data/xeon-nvme/complex/16-io_uring-3-20-1000000-64.data"     using 1:4 with points pt 7 ps 0.75 lc rgb "#CC0000" title "complex"
+ 
+ 
+set title 'xeon-nvme / eic=16 / fuzz=128' font 'Verdana Bold,12'
+set xrange[1:931072]
+set yrange[0:3.20243531202435]
+set title 'fuzz=128 / iomethod=sync'
+
+plot "data/xeon-nvme/simple/16-sync-3-20-1000000-128.data"      using 1:4 with points pt 7 ps 0.75 lc rgb "#00AA00" title "simple", \
+     "data/xeon-nvme/complex/16-sync-3-20-1000000-128.data"     using 1:4 with points pt 7 ps 0.75 lc rgb "#CC0000" title "complex"
+
+unset ylabel
+
+set title 'fuzz=128 / iomethod=worker (3)'
+
+plot "data/xeon-nvme/simple/16-worker-3-20-1000000-128.data"      using 1:4 with points pt 7 ps 0.75 lc rgb "#00AA00" title "simple", \
+     "data/xeon-nvme/complex/16-worker-3-20-1000000-128.data"     using 1:4 with points pt 7 ps 0.75 lc rgb "#CC0000" title "complex"
+
+set title 'fuzz=128 / iomethod=worker (12)'
+
+plot "data/xeon-nvme/simple/16-worker-12-20-1000000-128.data"      using 1:4 with points pt 7 ps 0.75 lc rgb "#00AA00" title "simple", \
+     "data/xeon-nvme/complex/16-worker-12-20-1000000-128.data"     using 1:4 with points pt 7 ps 0.75 lc rgb "#CC0000" title "complex"
+
+set title 'fuzz=128 / iomethod=io\_uring'
+
+plot "data/xeon-nvme/simple/16-io_uring-3-20-1000000-128.data"      using 1:4 with points pt 7 ps 0.75 lc rgb "#00AA00" title "simple", \
+     "data/xeon-nvme/complex/16-io_uring-3-20-1000000-128.data"     using 1:4 with points pt 7 ps 0.75 lc rgb "#CC0000" title "complex"
+ 
+ 
+set title 'xeon-nvme / eic=16 / fuzz=256' font 'Verdana Bold,12'
+set xrange[1:931072]
+set yrange[0:2.93664717348928]
+set title 'fuzz=256 / iomethod=sync'
+
+plot "data/xeon-nvme/simple/16-sync-3-20-1000000-256.data"      using 1:4 with points pt 7 ps 0.75 lc rgb "#00AA00" title "simple", \
+     "data/xeon-nvme/complex/16-sync-3-20-1000000-256.data"     using 1:4 with points pt 7 ps 0.75 lc rgb "#CC0000" title "complex"
+
+unset ylabel
+
+set title 'fuzz=256 / iomethod=worker (3)'
+
+plot "data/xeon-nvme/simple/16-worker-3-20-1000000-256.data"      using 1:4 with points pt 7 ps 0.75 lc rgb "#00AA00" title "simple", \
+     "data/xeon-nvme/complex/16-worker-3-20-1000000-256.data"     using 1:4 with points pt 7 ps 0.75 lc rgb "#CC0000" title "complex"
+
+set title 'fuzz=256 / iomethod=worker (12)'
+
+plot "data/xeon-nvme/simple/16-worker-12-20-1000000-256.data"      using 1:4 with points pt 7 ps 0.75 lc rgb "#00AA00" title "simple", \
+     "data/xeon-nvme/complex/16-worker-12-20-1000000-256.data"     using 1:4 with points pt 7 ps 0.75 lc rgb "#CC0000" title "complex"
+
+set title 'fuzz=256 / iomethod=io\_uring'
+
+plot "data/xeon-nvme/simple/16-io_uring-3-20-1000000-256.data"      using 1:4 with points pt 7 ps 0.75 lc rgb "#00AA00" title "simple", \
+     "data/xeon-nvme/complex/16-io_uring-3-20-1000000-256.data"     using 1:4 with points pt 7 ps 0.75 lc rgb "#CC0000" title "complex"
+ 
+ 
+set title 'xeon-nvme / eic=16 / fuzz=512' font 'Verdana Bold,12'
+set xrange[1:931072]
+set yrange[0:2.09715958184183]
+set title 'fuzz=512 / iomethod=sync'
+
+plot "data/xeon-nvme/simple/16-sync-3-20-1000000-512.data"      using 1:4 with points pt 7 ps 0.75 lc rgb "#00AA00" title "simple", \
+     "data/xeon-nvme/complex/16-sync-3-20-1000000-512.data"     using 1:4 with points pt 7 ps 0.75 lc rgb "#CC0000" title "complex"
+
+unset ylabel
+
+set title 'fuzz=512 / iomethod=worker (3)'
+
+plot "data/xeon-nvme/simple/16-worker-3-20-1000000-512.data"      using 1:4 with points pt 7 ps 0.75 lc rgb "#00AA00" title "simple", \
+     "data/xeon-nvme/complex/16-worker-3-20-1000000-512.data"     using 1:4 with points pt 7 ps 0.75 lc rgb "#CC0000" title "complex"
+
+set title 'fuzz=512 / iomethod=worker (12)'
+
+plot "data/xeon-nvme/simple/16-worker-12-20-1000000-512.data"      using 1:4 with points pt 7 ps 0.75 lc rgb "#00AA00" title "simple", \
+     "data/xeon-nvme/complex/16-worker-12-20-1000000-512.data"     using 1:4 with points pt 7 ps 0.75 lc rgb "#CC0000" title "complex"
+
+set title 'fuzz=512 / iomethod=io\_uring'
+
+plot "data/xeon-nvme/simple/16-io_uring-3-20-1000000-512.data"      using 1:4 with points pt 7 ps 0.75 lc rgb "#00AA00" title "simple", \
+     "data/xeon-nvme/complex/16-io_uring-3-20-1000000-512.data"     using 1:4 with points pt 7 ps 0.75 lc rgb "#CC0000" title "complex"
+ 
+ 
+set title 'xeon-nvme / eic=16 / fuzz=1024' font 'Verdana Bold,12'
+set xrange[1:931072]
+set yrange[0:2.07487579176874]
+set title 'fuzz=1024 / iomethod=sync'
+
+plot "data/xeon-nvme/simple/16-sync-3-20-1000000-1024.data"      using 1:4 with points pt 7 ps 0.75 lc rgb "#00AA00" title "simple", \
+     "data/xeon-nvme/complex/16-sync-3-20-1000000-1024.data"     using 1:4 with points pt 7 ps 0.75 lc rgb "#CC0000" title "complex"
+
+unset ylabel
+
+set title 'fuzz=1024 / iomethod=worker (3)'
+
+plot "data/xeon-nvme/simple/16-worker-3-20-1000000-1024.data"      using 1:4 with points pt 7 ps 0.75 lc rgb "#00AA00" title "simple", \
+     "data/xeon-nvme/complex/16-worker-3-20-1000000-1024.data"     using 1:4 with points pt 7 ps 0.75 lc rgb "#CC0000" title "complex"
+
+set title 'fuzz=1024 / iomethod=worker (12)'
+
+plot "data/xeon-nvme/simple/16-worker-12-20-1000000-1024.data"      using 1:4 with points pt 7 ps 0.75 lc rgb "#00AA00" title "simple", \
+     "data/xeon-nvme/complex/16-worker-12-20-1000000-1024.data"     using 1:4 with points pt 7 ps 0.75 lc rgb "#CC0000" title "complex"
+
+set title 'fuzz=1024 / iomethod=io\_uring'
+
+plot "data/xeon-nvme/simple/16-io_uring-3-20-1000000-1024.data"      using 1:4 with points pt 7 ps 0.75 lc rgb "#00AA00" title "simple", \
+     "data/xeon-nvme/complex/16-io_uring-3-20-1000000-1024.data"     using 1:4 with points pt 7 ps 0.75 lc rgb "#CC0000" title "complex"
+ 
+ 
+set title 'xeon-nvme / eic=16 / fuzz=2048' font 'Verdana Bold,12'
+set xrange[1:931072]
+set yrange[0:2.06643667927888]
+set title 'fuzz=2048 / iomethod=sync'
+
+plot "data/xeon-nvme/simple/16-sync-3-20-1000000-2048.data"      using 1:4 with points pt 7 ps 0.75 lc rgb "#00AA00" title "simple", \
+     "data/xeon-nvme/complex/16-sync-3-20-1000000-2048.data"     using 1:4 with points pt 7 ps 0.75 lc rgb "#CC0000" title "complex"
+
+unset ylabel
+
+set title 'fuzz=2048 / iomethod=worker (3)'
+
+plot "data/xeon-nvme/simple/16-worker-3-20-1000000-2048.data"      using 1:4 with points pt 7 ps 0.75 lc rgb "#00AA00" title "simple", \
+     "data/xeon-nvme/complex/16-worker-3-20-1000000-2048.data"     using 1:4 with points pt 7 ps 0.75 lc rgb "#CC0000" title "complex"
+
+set title 'fuzz=2048 / iomethod=worker (12)'
+
+plot "data/xeon-nvme/simple/16-worker-12-20-1000000-2048.data"      using 1:4 with points pt 7 ps 0.75 lc rgb "#00AA00" title "simple", \
+     "data/xeon-nvme/complex/16-worker-12-20-1000000-2048.data"     using 1:4 with points pt 7 ps 0.75 lc rgb "#CC0000" title "complex"
+
+set title 'fuzz=2048 / iomethod=io\_uring'
+
+plot "data/xeon-nvme/simple/16-io_uring-3-20-1000000-2048.data"      using 1:4 with points pt 7 ps 0.75 lc rgb "#00AA00" title "simple", \
+     "data/xeon-nvme/complex/16-io_uring-3-20-1000000-2048.data"     using 1:4 with points pt 7 ps 0.75 lc rgb "#CC0000" title "complex"
+ 
+ 
+set title 'xeon-nvme / eic=16 / fuzz=4096' font 'Verdana Bold,12'
+set xrange[1:931072]
+set yrange[0:2.0041482856488]
+set title 'fuzz=4096 / iomethod=sync'
+
+plot "data/xeon-nvme/simple/16-sync-3-20-1000000-4096.data"      using 1:4 with points pt 7 ps 0.75 lc rgb "#00AA00" title "simple", \
+     "data/xeon-nvme/complex/16-sync-3-20-1000000-4096.data"     using 1:4 with points pt 7 ps 0.75 lc rgb "#CC0000" title "complex"
+
+unset ylabel
+
+set title 'fuzz=4096 / iomethod=worker (3)'
+
+plot "data/xeon-nvme/simple/16-worker-3-20-1000000-4096.data"      using 1:4 with points pt 7 ps 0.75 lc rgb "#00AA00" title "simple", \
+     "data/xeon-nvme/complex/16-worker-3-20-1000000-4096.data"     using 1:4 with points pt 7 ps 0.75 lc rgb "#CC0000" title "complex"
+
+set title 'fuzz=4096 / iomethod=worker (12)'
+
+plot "data/xeon-nvme/simple/16-worker-12-20-1000000-4096.data"      using 1:4 with points pt 7 ps 0.75 lc rgb "#00AA00" title "simple", \
+     "data/xeon-nvme/complex/16-worker-12-20-1000000-4096.data"     using 1:4 with points pt 7 ps 0.75 lc rgb "#CC0000" title "complex"
+
+set title 'fuzz=4096 / iomethod=io\_uring'
+
+plot "data/xeon-nvme/simple/16-io_uring-3-20-1000000-4096.data"      using 1:4 with points pt 7 ps 0.75 lc rgb "#00AA00" title "simple", \
+     "data/xeon-nvme/complex/16-io_uring-3-20-1000000-4096.data"     using 1:4 with points pt 7 ps 0.75 lc rgb "#CC0000" title "complex"
+ 
+ 
+set title 'xeon-nvme / eic=16 / fuzz=8192' font 'Verdana Bold,12'
+set xrange[1:931072]
+set yrange[0:1.99522432762017]
+set title 'fuzz=8192 / iomethod=sync'
+
+plot "data/xeon-nvme/simple/16-sync-3-20-1000000-8192.data"      using 1:4 with points pt 7 ps 0.75 lc rgb "#00AA00" title "simple", \
+     "data/xeon-nvme/complex/16-sync-3-20-1000000-8192.data"     using 1:4 with points pt 7 ps 0.75 lc rgb "#CC0000" title "complex"
+
+unset ylabel
+
+set title 'fuzz=8192 / iomethod=worker (3)'
+
+plot "data/xeon-nvme/simple/16-worker-3-20-1000000-8192.data"      using 1:4 with points pt 7 ps 0.75 lc rgb "#00AA00" title "simple", \
+     "data/xeon-nvme/complex/16-worker-3-20-1000000-8192.data"     using 1:4 with points pt 7 ps 0.75 lc rgb "#CC0000" title "complex"
+
+set title 'fuzz=8192 / iomethod=worker (12)'
+
+plot "data/xeon-nvme/simple/16-worker-12-20-1000000-8192.data"      using 1:4 with points pt 7 ps 0.75 lc rgb "#00AA00" title "simple", \
+     "data/xeon-nvme/complex/16-worker-12-20-1000000-8192.data"     using 1:4 with points pt 7 ps 0.75 lc rgb "#CC0000" title "complex"
+
+set title 'fuzz=8192 / iomethod=io\_uring'
+
+plot "data/xeon-nvme/simple/16-io_uring-3-20-1000000-8192.data"      using 1:4 with points pt 7 ps 0.75 lc rgb "#00AA00" title "simple", \
+     "data/xeon-nvme/complex/16-io_uring-3-20-1000000-8192.data"     using 1:4 with points pt 7 ps 0.75 lc rgb "#CC0000" title "complex"
+ 
+ 
+set title 'xeon-nvme / eic=16 / fuzz=16384' font 'Verdana Bold,12'
+set xrange[1:931072]
+set yrange[0:2.71513944223108]
+set title 'fuzz=16384 / iomethod=sync'
+
+plot "data/xeon-nvme/simple/16-sync-3-20-1000000-16384.data"      using 1:4 with points pt 7 ps 0.75 lc rgb "#00AA00" title "simple", \
+     "data/xeon-nvme/complex/16-sync-3-20-1000000-16384.data"     using 1:4 with points pt 7 ps 0.75 lc rgb "#CC0000" title "complex"
+
+unset ylabel
+
+set title 'fuzz=16384 / iomethod=worker (3)'
+
+plot "data/xeon-nvme/simple/16-worker-3-20-1000000-16384.data"      using 1:4 with points pt 7 ps 0.75 lc rgb "#00AA00" title "simple", \
+     "data/xeon-nvme/complex/16-worker-3-20-1000000-16384.data"     using 1:4 with points pt 7 ps 0.75 lc rgb "#CC0000" title "complex"
+
+set title 'fuzz=16384 / iomethod=worker (12)'
+
+plot "data/xeon-nvme/simple/16-worker-12-20-1000000-16384.data"      using 1:4 with points pt 7 ps 0.75 lc rgb "#00AA00" title "simple", \
+     "data/xeon-nvme/complex/16-worker-12-20-1000000-16384.data"     using 1:4 with points pt 7 ps 0.75 lc rgb "#CC0000" title "complex"
+
+set title 'fuzz=16384 / iomethod=io\_uring'
+
+plot "data/xeon-nvme/simple/16-io_uring-3-20-1000000-16384.data"      using 1:4 with points pt 7 ps 0.75 lc rgb "#00AA00" title "simple", \
+     "data/xeon-nvme/complex/16-io_uring-3-20-1000000-16384.data"     using 1:4 with points pt 7 ps 0.75 lc rgb "#CC0000" title "complex"
+ 
+ 
+set title 'xeon-nvme / eic=16 / fuzz=32768' font 'Verdana Bold,12'
+set xrange[1:931072]
+set yrange[0:1.91993720565149]
+set title 'fuzz=32768 / iomethod=sync'
+
+plot "data/xeon-nvme/simple/16-sync-3-20-1000000-32768.data"      using 1:4 with points pt 7 ps 0.75 lc rgb "#00AA00" title "simple", \
+     "data/xeon-nvme/complex/16-sync-3-20-1000000-32768.data"     using 1:4 with points pt 7 ps 0.75 lc rgb "#CC0000" title "complex"
+
+unset ylabel
+
+set title 'fuzz=32768 / iomethod=worker (3)'
+
+plot "data/xeon-nvme/simple/16-worker-3-20-1000000-32768.data"      using 1:4 with points pt 7 ps 0.75 lc rgb "#00AA00" title "simple", \
+     "data/xeon-nvme/complex/16-worker-3-20-1000000-32768.data"     using 1:4 with points pt 7 ps 0.75 lc rgb "#CC0000" title "complex"
+
+set title 'fuzz=32768 / iomethod=worker (12)'
+
+plot "data/xeon-nvme/simple/16-worker-12-20-1000000-32768.data"      using 1:4 with points pt 7 ps 0.75 lc rgb "#00AA00" title "simple", \
+     "data/xeon-nvme/complex/16-worker-12-20-1000000-32768.data"     using 1:4 with points pt 7 ps 0.75 lc rgb "#CC0000" title "complex"
+
+set title 'fuzz=32768 / iomethod=io\_uring'
+
+plot "data/xeon-nvme/simple/16-io_uring-3-20-1000000-32768.data"      using 1:4 with points pt 7 ps 0.75 lc rgb "#00AA00" title "simple", \
+     "data/xeon-nvme/complex/16-io_uring-3-20-1000000-32768.data"     using 1:4 with points pt 7 ps 0.75 lc rgb "#CC0000" title "complex"
+ 
+ 
+set title 'xeon-nvme / eic=16 / fuzz=65536' font 'Verdana Bold,12'
+set xrange[1:931072]
+set yrange[0:1.31439825057227]
+set title 'fuzz=65536 / iomethod=sync'
+
+plot "data/xeon-nvme/simple/16-sync-3-20-1000000-65536.data"      using 1:4 with points pt 7 ps 0.75 lc rgb "#00AA00" title "simple", \
+     "data/xeon-nvme/complex/16-sync-3-20-1000000-65536.data"     using 1:4 with points pt 7 ps 0.75 lc rgb "#CC0000" title "complex"
+
+unset ylabel
+
+set title 'fuzz=65536 / iomethod=worker (3)'
+
+plot "data/xeon-nvme/simple/16-worker-3-20-1000000-65536.data"      using 1:4 with points pt 7 ps 0.75 lc rgb "#00AA00" title "simple", \
+     "data/xeon-nvme/complex/16-worker-3-20-1000000-65536.data"     using 1:4 with points pt 7 ps 0.75 lc rgb "#CC0000" title "complex"
+
+set title 'fuzz=65536 / iomethod=worker (12)'
+
+plot "data/xeon-nvme/simple/16-worker-12-20-1000000-65536.data"      using 1:4 with points pt 7 ps 0.75 lc rgb "#00AA00" title "simple", \
+     "data/xeon-nvme/complex/16-worker-12-20-1000000-65536.data"     using 1:4 with points pt 7 ps 0.75 lc rgb "#CC0000" title "complex"
+
+set title 'fuzz=65536 / iomethod=io\_uring'
+
+plot "data/xeon-nvme/simple/16-io_uring-3-20-1000000-65536.data"      using 1:4 with points pt 7 ps 0.75 lc rgb "#00AA00" title "simple", \
+     "data/xeon-nvme/complex/16-io_uring-3-20-1000000-65536.data"     using 1:4 with points pt 7 ps 0.75 lc rgb "#CC0000" title "complex"
+ 
+ 
+set title 'xeon-nvme / eic=16 / fuzz=131072' font 'Verdana Bold,12'
+set xrange[1:931072]
+set yrange[0:2.56858846918489]
+set title 'fuzz=131072 / iomethod=sync'
+
+plot "data/xeon-nvme/simple/16-sync-3-20-1000000-131072.data"      using 1:4 with points pt 7 ps 0.75 lc rgb "#00AA00" title "simple", \
+     "data/xeon-nvme/complex/16-sync-3-20-1000000-131072.data"     using 1:4 with points pt 7 ps 0.75 lc rgb "#CC0000" title "complex"
+
+unset ylabel
+
+set title 'fuzz=131072 / iomethod=worker (3)'
+
+plot "data/xeon-nvme/simple/16-worker-3-20-1000000-131072.data"      using 1:4 with points pt 7 ps 0.75 lc rgb "#00AA00" title "simple", \
+     "data/xeon-nvme/complex/16-worker-3-20-1000000-131072.data"     using 1:4 with points pt 7 ps 0.75 lc rgb "#CC0000" title "complex"
+
+set title 'fuzz=131072 / iomethod=worker (12)'
+
+plot "data/xeon-nvme/simple/16-worker-12-20-1000000-131072.data"      using 1:4 with points pt 7 ps 0.75 lc rgb "#00AA00" title "simple", \
+     "data/xeon-nvme/complex/16-worker-12-20-1000000-131072.data"     using 1:4 with points pt 7 ps 0.75 lc rgb "#CC0000" title "complex"
+
+set title 'fuzz=131072 / iomethod=io\_uring'
+
+plot "data/xeon-nvme/simple/16-io_uring-3-20-1000000-131072.data"      using 1:4 with points pt 7 ps 0.75 lc rgb "#00AA00" title "simple", \
+     "data/xeon-nvme/complex/16-io_uring-3-20-1000000-131072.data"     using 1:4 with points pt 7 ps 0.75 lc rgb "#CC0000" title "complex"
+ 
+ 
+set title 'xeon-nvme / eic=16 / fuzz=262144' font 'Verdana Bold,12'
+set xrange[1:931072]
+set yrange[0:2.10607028753994]
+set title 'fuzz=262144 / iomethod=sync'
+
+plot "data/xeon-nvme/simple/16-sync-3-20-1000000-262144.data"      using 1:4 with points pt 7 ps 0.75 lc rgb "#00AA00" title "simple", \
+     "data/xeon-nvme/complex/16-sync-3-20-1000000-262144.data"     using 1:4 with points pt 7 ps 0.75 lc rgb "#CC0000" title "complex"
+
+unset ylabel
+
+set title 'fuzz=262144 / iomethod=worker (3)'
+
+plot "data/xeon-nvme/simple/16-worker-3-20-1000000-262144.data"      using 1:4 with points pt 7 ps 0.75 lc rgb "#00AA00" title "simple", \
+     "data/xeon-nvme/complex/16-worker-3-20-1000000-262144.data"     using 1:4 with points pt 7 ps 0.75 lc rgb "#CC0000" title "complex"
+
+set title 'fuzz=262144 / iomethod=worker (12)'
+
+plot "data/xeon-nvme/simple/16-worker-12-20-1000000-262144.data"      using 1:4 with points pt 7 ps 0.75 lc rgb "#00AA00" title "simple", \
+     "data/xeon-nvme/complex/16-worker-12-20-1000000-262144.data"     using 1:4 with points pt 7 ps 0.75 lc rgb "#CC0000" title "complex"
+
+set title 'fuzz=262144 / iomethod=io\_uring'
+
+plot "data/xeon-nvme/simple/16-io_uring-3-20-1000000-262144.data"      using 1:4 with points pt 7 ps 0.75 lc rgb "#00AA00" title "simple", \
+     "data/xeon-nvme/complex/16-io_uring-3-20-1000000-262144.data"     using 1:4 with points pt 7 ps 0.75 lc rgb "#CC0000" title "complex"
+ 
+ 
+set title 'xeon-nvme / eic=16 / fuzz=524288' font 'Verdana Bold,12'
+set xrange[1:931072]
+set yrange[0:1.49426751592357]
+set title 'fuzz=524288 / iomethod=sync'
+
+plot "data/xeon-nvme/simple/16-sync-3-20-1000000-524288.data"      using 1:4 with points pt 7 ps 0.75 lc rgb "#00AA00" title "simple", \
+     "data/xeon-nvme/complex/16-sync-3-20-1000000-524288.data"     using 1:4 with points pt 7 ps 0.75 lc rgb "#CC0000" title "complex"
+
+unset ylabel
+
+set title 'fuzz=524288 / iomethod=worker (3)'
+
+plot "data/xeon-nvme/simple/16-worker-3-20-1000000-524288.data"      using 1:4 with points pt 7 ps 0.75 lc rgb "#00AA00" title "simple", \
+     "data/xeon-nvme/complex/16-worker-3-20-1000000-524288.data"     using 1:4 with points pt 7 ps 0.75 lc rgb "#CC0000" title "complex"
+
+set title 'fuzz=524288 / iomethod=worker (12)'
+
+plot "data/xeon-nvme/simple/16-worker-12-20-1000000-524288.data"      using 1:4 with points pt 7 ps 0.75 lc rgb "#00AA00" title "simple", \
+     "data/xeon-nvme/complex/16-worker-12-20-1000000-524288.data"     using 1:4 with points pt 7 ps 0.75 lc rgb "#CC0000" title "complex"
+
+set title 'fuzz=524288 / iomethod=io\_uring'
+
+plot "data/xeon-nvme/simple/16-io_uring-3-20-1000000-524288.data"      using 1:4 with points pt 7 ps 0.75 lc rgb "#00AA00" title "simple", \
+     "data/xeon-nvme/complex/16-io_uring-3-20-1000000-524288.data"     using 1:4 with points pt 7 ps 0.75 lc rgb "#CC0000" title "complex"
+ 
+ 
+set title 'xeon-nvme / eic=16 / fuzz=-1' font 'Verdana Bold,12'
+set xrange[1:931072]
+set yrange[0:1.77330264672037]
+set title 'fuzz=-1 / iomethod=sync'
+
+plot "data/xeon-nvme/simple/16-sync-3-20-1000000--1.data"      using 1:4 with points pt 7 ps 0.75 lc rgb "#00AA00" title "simple", \
+     "data/xeon-nvme/complex/16-sync-3-20-1000000--1.data"     using 1:4 with points pt 7 ps 0.75 lc rgb "#CC0000" title "complex"
+
+unset ylabel
+
+set title 'fuzz=-1 / iomethod=worker (3)'
+
+plot "data/xeon-nvme/simple/16-worker-3-20-1000000--1.data"      using 1:4 with points pt 7 ps 0.75 lc rgb "#00AA00" title "simple", \
+     "data/xeon-nvme/complex/16-worker-3-20-1000000--1.data"     using 1:4 with points pt 7 ps 0.75 lc rgb "#CC0000" title "complex"
+
+set title 'fuzz=-1 / iomethod=worker (12)'
+
+plot "data/xeon-nvme/simple/16-worker-12-20-1000000--1.data"      using 1:4 with points pt 7 ps 0.75 lc rgb "#00AA00" title "simple", \
+     "data/xeon-nvme/complex/16-worker-12-20-1000000--1.data"     using 1:4 with points pt 7 ps 0.75 lc rgb "#CC0000" title "complex"
+
+set title 'fuzz=-1 / iomethod=io\_uring'
+
+plot "data/xeon-nvme/simple/16-io_uring-3-20-1000000--1.data"      using 1:4 with points pt 7 ps 0.75 lc rgb "#00AA00" title "simple", \
+     "data/xeon-nvme/complex/16-io_uring-3-20-1000000--1.data"     using 1:4 with points pt 7 ps 0.75 lc rgb "#CC0000" title "complex"
+ 
+ 
